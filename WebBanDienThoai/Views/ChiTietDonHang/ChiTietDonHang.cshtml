@@ -1,0 +1,125 @@
+﻿@using WebBanDienThoai.Models;
+@model WebBanDienThoai.Models.DonHangViewModel
+@{
+    ViewBag.Title = "ChiTietDonHang";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="container py-4">
+    <h2 class="h4 fw-bold mb-3">Chi tiết đơn hàng #@Model.DonHang.MaDH</h2>
+
+    <div class="payment-box order-info">
+        <p><strong>Ngày đặt:</strong> @Model.DonHang.NgayDat</p>
+        <p><strong>Tổng tiền:</strong> @Model.DonHang.TongTien</p>
+        <p><strong>Trạng thái:</strong> @Model.DonHang.TrangThai</p>
+    </div>
+
+    <h3 class="page-subtitle">Sản phẩm đã mua</h3>
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover align-middle order-table">
+        @foreach (var item in Model.ChiTiet)
+        {
+            <tr>
+                <td>
+                    <img src="@Url.Content("~/Assmito/img/" + item.tHinhAnh)" width="50" />
+                </td>
+                <td>@item.tTenSP</td>
+                <td>@item.tSoLuong</td>
+                <td>@item.tThanhTien.ToString("N0")đ</td>
+                <td>
+                    @if (ViewBag.DaThanhToan == true)
+                    {
+                        <button class="btn btn-primary btn-sm btn-review" data-masp="@item.tMaSP" data-madh="@Model.DonHang.MaDH">
+                            Đánh giá
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+    </div>
+</div>
+
+<!-- Popup đánh giá -->
+<div id="reviewModal" class="modal fade" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="reviewForm" method="post" action="@Url.Action("GuiDanhGia", "SanPham")">
+            <input type="hidden" name="maDH" id="hiddenMaDH" value="" />
+            <input type="hidden" name="maSP" id="hiddenMaSP" value="" />
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Đánh giá sản phẩm</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Số sao:</label>
+                        <select name="sao" class="form-select" required>
+                            <option value="">-- Chọn số sao --</option>
+                            <option value="5">★★★★★ (5 sao)</option>
+                            <option value="4">★★★★☆ (4 sao)</option>
+                            <option value="3">★★★☆☆ (3 sao)</option>
+                            <option value="2">★★☆☆☆ (2 sao)</option>
+                            <option value="1">★☆☆☆☆ (1 sao)</option>
+                        </select>
+                    </div>
+                    <div class="form-group mt-3">
+                        <label>Nhận xét:</label>
+                        <textarea name="noiDung" class="form-control" rows="3" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Gửi đánh giá</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var reviewModalElement = document.getElementById('reviewModal');
+            var reviewModal = new bootstrap.Modal(reviewModalElement);
+
+            $('.btn-review').click(function () {
+                var maSP = $(this).data('masp');
+                var maDH = $(this).data('madh');
+
+                console.log('Opening review modal for:');
+                console.log('maSP:', maSP);
+                console.log('maDH:', maDH);
+
+                $('#hiddenMaSP').val(maSP);
+                $('#hiddenMaDH').val(maDH);
+                reviewModal.show();
+            });
+
+            // Debug form submit
+            $('#reviewForm').submit(function (e) {
+                console.log('Submitting form with data:');
+                console.log('maDH:', $('#hiddenMaDH').val());
+                console.log('maSP:', $('#hiddenMaSP').val());
+                console.log('sao:', $('select[name="sao"]').val());
+                console.log('noiDung:', $('textarea[name="noiDung"]').val());
+
+                // Kiểm tra required fields
+                if (!$('#hiddenMaDH').val() || !$('#hiddenMaSP').val() || !$('select[name="sao"]').val()) {
+                    alert('Vui lòng điền đầy đủ thông tin!');
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        });
+    </script>
+}

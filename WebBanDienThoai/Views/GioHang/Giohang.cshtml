@@ -1,0 +1,116 @@
+﻿@model IEnumerable<WebBanDienThoai.Models.iGioHang>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="h4 fw-bold text-center mt-2">Giỏ hàng của bạn</h2>
+    <p class="text-muted text-center">Kiểm tra sản phẩm trước khi tiến hành đặt hàng.</p>
+    
+    @if (!Model.Any())
+    {
+        <div class="text-center empty-state">
+            <h4>Giỏ hàng trống</h4>
+            <a href="@Url.Action("Index", "SANPHAM")" class="btn btn-primary mt-2">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive cart-table-wrap">
+            <table class="table table-bordered table-striped table-hover align-middle order-table cart-table">
+                <tr class="table-primary text-center">
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Hình ảnh</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr class="text-center align-middle">
+                        <td>@item.sMaSP</td>
+                        <td>@item.sTenSP</td>
+                        <td>
+                            <img src="@Url.Content("~/Assmito/img/" + item.sAnhChinh)" alt="@item.sTenSP" class="img-thumbnail cart-thumb" />
+                        </td>
+                        <td>
+                            <div class="quantity-control d-flex justify-content-center align-items-center">
+                                <button type="button" class="btn btn-outline-secondary btn-sm decrease-quantity" data-masp="@item.sMaSP">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" class="form-control mx-2 quantity-input text-center" 
+                                       style="width: 70px" 
+                                       value="@item.sSoLuong" 
+                                       min="1"
+                                       data-masp="@item.sMaSP" />
+                                <button type="button" class="btn btn-outline-secondary btn-sm increase-quantity" data-masp="@item.sMaSP">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </td>
+                        <td>@item.sGiaBan.ToString("#,##0") VND</td>
+                        <td>@item.sThanhTien.ToString("#,##0") VND</td>
+                        <td>
+                            <div class="btn-group-vertical">
+                                <a href="@Url.Action("ChiTiet", "SANPHAM", new { id = item.sMaSP })" class="btn btn-info btn-sm mb-2">Chi tiết</a>
+                                @Html.ActionLink("Xóa", "XoaGiohang", new { @sMaSP = item.sMaSP }, new { @class = "btn btn-danger btn-sm", onclick = "return confirm('Bạn có chắc muốn xóa sản phẩm này?')" })
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="cart-summary mt-3">
+            <div class="summary-item"><span>Tổng số lượng</span><strong>@ViewBag.TongSoLuong</strong></div>
+            <div class="summary-item"><span>Tổng tiền</span><strong>@ViewBag.Tongtien.ToString("#,##0") VND</strong></div>
+            <div class="summary-actions">
+                @Html.ActionLink("Xóa tất cả", "XoaTatCaGiohang", null, new { @class = "btn btn-outline-danger", onclick = "return confirm('Bạn có chắc muốn xóa tất cả sản phẩm?')" })
+                @Html.ActionLink("Đặt hàng", "DatHang", "GioHang", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            function updateQuantity(maSP, newQuantity) {
+                if (newQuantity < 1) newQuantity = 1;
+                
+                $.post('@Url.Action("CapNhatGioHang", "GioHang")', {
+                    sMaSP: maSP,
+                    sSoLuong: newQuantity
+                }, function () {
+                    location.reload();
+                });
+            }
+
+            $('.decrease-quantity').click(function () {
+                var input = $(this).siblings('.quantity-input');
+                var currentValue = parseInt(input.val());
+                if (currentValue > 1) {
+                    updateQuantity(input.data('masp'), currentValue - 1);
+                }
+            });
+
+            $('.increase-quantity').click(function () {
+                var input = $(this).siblings('.quantity-input');
+                var currentValue = parseInt(input.val());
+                updateQuantity(input.data('masp'), currentValue + 1);
+            });
+
+            $('.quantity-input').change(function () {
+                var newValue = parseInt($(this).val());
+                if (isNaN(newValue) || newValue < 1) {
+                    $(this).val(1);
+                    newValue = 1;
+                }
+                updateQuantity($(this).data('masp'), newValue);
+            });
+        });
+    </script>
+}

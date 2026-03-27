@@ -1,0 +1,38 @@
+﻿@model WebBanDienThoai.Models.NhaCungCap
+
+@{
+    ViewBag.Title = "Xóa Nhà Cung Cấp";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Xóa Nhà Cung Cấp</h2>
+    <p class="text-muted mb-0">Xác nhận xóa nhà cung cấp khỏi hệ thống.</p>
+</div>
+
+<div class="card border-0 shadow-sm p-3 admin-confirm-card">
+    <h3>Bạn có chắc chắn muốn xóa nhà cung cấp này?</h3>
+    <dl class="dl-horizontal admin-detail-list">
+        <dt>Mã NCC:</dt>
+        <dd>@Model.MaNCC</dd>
+
+        <dt>Tên NCC:</dt>
+        <dd>@Model.TenNCC</dd>
+
+        <dt>Địa chỉ:</dt>
+        <dd>@Model.DiaChi</dd>
+
+        <dt>SĐT:</dt>
+        <dd>@Model.SDT</dd>
+    </dl>
+
+    @using (Html.BeginForm("XoaNhaCungcap", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+    {
+        <input type="hidden" name="id" value="@Model.MaNCC" />
+        <div class="admin-form-actions">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("NhaCungcap")" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+</div>
+

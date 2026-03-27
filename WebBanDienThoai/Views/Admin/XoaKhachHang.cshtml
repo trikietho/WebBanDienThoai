@@ -1,0 +1,38 @@
+﻿@model WebBanDienThoai.Models.KhachHang
+
+@{
+    ViewBag.Title = "Xóa Khách Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Xóa Khách Hàng</h2>
+    <p class="text-muted mb-0">Xác nhận vô hiệu hóa tài khoản khách hàng.</p>
+</div>
+
+<div class="card border-0 shadow-sm p-3 admin-confirm-card">
+    <h3>Bạn có chắc chắn muốn vô hiệu hóa khách hàng này?</h3>
+    <dl class="dl-horizontal admin-detail-list">
+        <dt>Mã KH:</dt>
+        <dd>@Model.MaKH</dd>
+
+        <dt>Tên KH:</dt>
+        <dd>@Model.TenKH</dd>
+
+        <dt>Email:</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>SĐT:</dt>
+        <dd>@Model.SDT</dd>
+    </dl>
+
+    @using (Html.BeginForm("XoaKhachHang", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.MaKH" />
+        <div class="admin-form-actions">
+            <button type="submit" class="btn btn-danger">Vô hiệu hóa</button>
+            <a href="@Url.Action("QuanLyKhachHang")" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+</div>

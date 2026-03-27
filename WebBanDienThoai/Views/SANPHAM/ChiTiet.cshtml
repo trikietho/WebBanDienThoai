@@ -1,0 +1,128 @@
+﻿@model WebBanDienThoai.Models.DataSanPham
+@{
+    ViewBag.Title = "ChiTiet";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    var danhGiaList = ViewBag.DanhGiaList as List<WebBanDienThoai.Models.DanhGiaSanPhamViewModel>;
+    var trungBinhSao = ViewBag.TrungBinhSao as double?;
+    var hasDiscount = Model.PhanTramGiam.HasValue || Model.GiamTrucTiep.HasValue;
+    var giaSauGiam = Model.GiaBan;
+    if (Model.PhanTramGiam.HasValue)
+    {
+        giaSauGiam = Model.GiaBan * (100 - Model.PhanTramGiam.Value) / 100;
+    }
+    else if (Model.GiamTrucTiep.HasValue)
+    {
+        giaSauGiam = Model.GiaBan - Model.GiamTrucTiep.Value;
+    }
+}
+
+<div class="page-shell">
+    <div class="product-detail-hero">
+        <div class="detail-media-card">
+            @if (Model.PhanTramGiam.HasValue)
+            {
+                <div class="discount-badge">Tiết kiệm @Model.PhanTramGiam.Value%</div>
+            }
+            <div class="main-image">
+                <img src="@Url.Content($"~/Assmito/img/{Model.AnhChinh}")" alt="@Model.TenSP">
+            </div>
+        </div>
+
+        <div class="detail-info-card">
+            <h1 class="page-title detail-title">@Model.TenSP</h1>
+            <div class="detail-meta">
+                <span><strong>Thương hiệu:</strong> @Model.TenNCC</span>
+                <span><strong>Danh mục:</strong> @Model.TenDM</span>
+            </div>
+
+            <div class="price-section">
+                @if (hasDiscount)
+                {
+                    <div class="original-price">@Model.GiaBan.ToString("N0")đ</div>
+                    <div class="discounted-price">@giaSauGiam.ToString("N0")đ</div>
+                }
+                else
+                {
+                    <div class="current-price">@Model.GiaBan.ToString("N0")đ</div>
+                }
+            </div>
+
+            <div class="actions detail-actions">
+                <a class="btn-add-to-cart" href="@Url.Action("ThemGiohang", "GioHang", new { @sMaSP = @Model.MaSP, @strURL = Request.Url.ToString()})">Thêm giỏ hàng</a>
+                <a class="btn-buy-now" href="@Url.Action("MuaNgay", "GioHang", new { @sMaSP = @Model.MaSP })">Mua ngay</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        <div class="specifications detail-card">
+            <h3>Thông số kỹ thuật</h3>
+            <ul>
+                <li><strong>Màn hình:</strong> @Model.ManHinh</li>
+                <li><strong>Hệ điều hành:</strong> @Model.HeDieuHanh</li>
+                <li><strong>CPU:</strong> @Model.CPU</li>
+                <li><strong>RAM:</strong> @Model.RAM</li>
+                <li><strong>ROM:</strong> @Model.ROM</li>
+                <li><strong>Camera trước:</strong> @Model.CameraTruoc</li>
+                <li><strong>Camera sau:</strong> @Model.CameraSau</li>
+                <li><strong>Pin:</strong> @Model.Pin</li>
+                <li><strong>SIM:</strong> @Model.SIM</li>
+            </ul>
+        </div>
+
+        <div class="specifications review-section detail-card">
+            <h3>Đánh giá sản phẩm</h3>
+            @if (danhGiaList != null && danhGiaList.Any())
+            {
+                <div class="review-summary">
+                    <strong>@(trungBinhSao ?? 0)/5</strong>
+                    <span class="review-stars-inline">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= (int)Math.Round(trungBinhSao ?? 0))
+                            {
+                                <span class="star-on">★</span>
+                            }
+                            else
+                            {
+                                <span class="star-off">☆</span>
+                            }
+                        }
+                    </span>
+                    <span>(@danhGiaList.Count đánh giá)</span>
+                </div>
+
+                foreach (var dg in danhGiaList)
+                {
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong>@dg.TenKhachHang</strong>
+                            <span class="review-stars-inline">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= dg.Sao)
+                                    {
+                                        <span class="star-on">★</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="star-off">☆</span>
+                                    }
+                                }
+                            </span>
+                        </div>
+                        <div class="review-content">@(string.IsNullOrWhiteSpace(dg.NoiDung) ? "(Không có nội dung nhận xét)" : dg.NoiDung)</div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="review-empty">Sản phẩm chưa có đánh giá nào.</p>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+

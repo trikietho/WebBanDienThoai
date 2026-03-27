@@ -1,0 +1,147 @@
+﻿@model IEnumerable<WebBanDienThoai.Models.SanPham>
+
+@{
+    ViewBag.Title = "Quản Lý Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h2 class="h4 mb-1">Quản Lý Sản Phẩm</h2>
+        <p class="text-muted mb-0">Quản trị sản phẩm, tồn kho và chương trình khuyến mãi.</p>
+    </div>
+</div>
+
+@{
+    var tongSanPham = Model.Count();
+    var dangBan = Model.Count(x => x.TrangThai == true);
+    var dangAn = tongSanPham - dangBan;
+    var tongTonKho = Model.Sum(x => x.SoLuongTon ?? 0);
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card shadow-sm border-0"><div class="card-body"><div class="text-muted small">Tổng sản phẩm</div><div class="fs-4 fw-bold">@tongSanPham</div></div></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card shadow-sm border-0"><div class="card-body"><div class="text-muted small">Đang bán</div><div class="fs-4 fw-bold text-success">@dangBan</div></div></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card shadow-sm border-0"><div class="card-body"><div class="text-muted small">Đang ẩn</div><div class="fs-4 fw-bold text-secondary">@dangAn</div></div></div></div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card shadow-sm border-0"><div class="card-body"><div class="text-muted small">Tổng tồn kho</div><div class="fs-4 fw-bold text-primary">@tongTonKho</div></div></div></div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+    <a href="@Url.Action("ThemSanpham")" class="btn btn-primary">
+        <i class="fa fa-plus"></i> Thêm mới
+    </a>
+
+    <div class="admin-filter-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="adminSearchSanPham" class="form-control" placeholder="Tìm theo mã, tên sản phẩm, danh mục..." />
+    </div>
+
+    <select id="adminStatusSanPham" class="form-control admin-filter-select">
+        <option value="">Tất cả trạng thái</option>
+        <option value="dang-ban">Đang bán</option>
+        <option value="an">Ẩn</option>
+    </select>
+
+    <select id="adminSortSanPham" class="form-control admin-filter-select">
+        <option value="">Sắp xếp mặc định</option>
+        <option value="id-asc">Mã SP tăng dần</option>
+        <option value="id-desc">Mã SP giảm dần</option>
+        <option value="name-asc">Tên A-Z</option>
+        <option value="name-desc">Tên Z-A</option>
+    </select>
+
+
+
+    <button type="button" id="adminResetSanPham" class="btn btn-outline-secondary">Xóa bộ lọc</button>
+    </div>
+</div>
+
+<div class="table-responsive admin-table-wrap admin-table-wrap-sanpham">
+<table class="table table-bordered table-striped table-hover align-middle admin-table admin-table-sanpham">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên SP</th>
+            <th>Danh mục</th>
+            <th>Nhà cung cấp</th>
+            <th>Giá bán</th>
+            <th>Số lượng</th>
+            <th>Khuyến mãi</th>
+            <th>Trạng thái</th>
+            <th>Thao tác ảnh</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="admin-filter-row" data-status="@(item.TrangThai == true ? "dang-ban" : "an")" data-id="@item.MaSP" data-name="@item.TenSP">
+                <td>@item.MaSP</td>
+                <td>@item.TenSP</td>
+                <td>@item.DanhMuc.TenDM</td>
+                <td>@(item.NhaCungCap?.TenNCC ?? "Không có")</td>
+                <td>@string.Format("{0:N0}", item.GiaBan) <span>VND</span></td>
+                <td>@item.SoLuongTon</td>
+                <td>@(item.KhuyenMai?.TenKM ?? "Không có")</td>
+                <td>
+                    @if (item.TrangThai == true)
+                    {
+                        <span class="badge bg-success">Đang bán</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Ẩn</span>
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("Hinhanhsp", "Admin", new { maSP = item.MaSP })" class="btn btn-info btn-sm">
+                        <i class="fa fa-image"></i> Hình ảnh
+                    </a>
+                </td>
+                <td>
+                    <div class="admin-table-actions">
+                        <a href="@Url.Action("SuaSanpham", new { id = item.MaSP })" class="btn btn-warning btn-sm">
+                            <i class="fa fa-edit"></i> Sửa
+                        </a>
+                        <a href="@Url.Action("XoaSanpham", new { id = item.MaSP })" class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i> Xóa
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+<div class="admin-empty-message" id="adminEmptySanPham" style="display:none;">Không có dữ liệu phù hợp.</div>
+
+<div class="admin-pagination" id="adminPaginationSanPham"></div>
+
+<script>
+    window.addEventListener('load', function () {
+        window.setupAdminList({
+            tableSelector: '.admin-table-sanpham',
+            rowSelector: '.admin-filter-row',
+            searchInputSelector: '#adminSearchSanPham',
+            statusFilterSelector: '#adminStatusSanPham',
+            sortSelector: '#adminSortSanPham',
+            pageSizeSelector: '#adminPageSizeSanPham',
+            resetButtonSelector: '#adminResetSanPham',
+            paginationSelector: '#adminPaginationSanPham',
+            emptyMessageSelector: '#adminEmptySanPham'
+        });
+    });
+</script>
+

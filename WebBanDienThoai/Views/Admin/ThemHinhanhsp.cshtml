@@ -1,0 +1,56 @@
+﻿
+@{
+    ViewBag.Title = "Thêm Hình Ảnh Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Thêm Hình Ảnh Sản Phẩm</h2>
+    <p class="text-muted mb-0">Tải ảnh trực tiếp từ máy hoặc dùng tên file ảnh có sẵn.</p>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@using (Html.BeginForm("ThemHinhanhsp", "Admin", FormMethod.Post, new { @class = "admin-form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="maSP" value="@ViewBag.MaSP" />
+
+    <div class="admin-form-card form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-md-2">Tải ảnh từ máy:</label>
+            <div class="col-md-10">
+                <input type="file" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+                <small class="text-muted">Chọn file ảnh từ máy tính của bạn.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Hoặc tên file ảnh:</label>
+            <div class="col-md-10">
+                <input type="text" name="URLHinh" class="form-control" placeholder="vd: iphone-15.jpg" />
+                <small class="text-muted">Dùng khi ảnh đã có sẵn trong thư mục `Assmito/img`.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Ảnh chính:</label>
+            <div class="col-md-10 admin-inline-check">
+                <label>
+                    <input type="checkbox" name="LaAnhChinh" value="true" /> Đặt làm ảnh chính
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group admin-form-actions">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary">Thêm mới</button>
+                <a href="@Url.Action("Hinhanhsp", new { maSP = ViewBag.MaSP })" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+}
+

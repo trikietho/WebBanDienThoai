@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 17.125, 14.125" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="a12c994f-6a3d-4362-a1b6-47f1e741fafa" absoluteBounds="11.75, 11.625, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/DataClasses1DataContext/ThanhToan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d7899a94-66f5-4cbd-b625-e80d24577388" absoluteBounds="11.765, 12.085, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" absoluteBounds="6.25, 4.75, 2, 4.8477197265624987">
+      <DataClassMoniker Name="/DataClasses1DataContext/SanPham" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a3c4e2a8-11bb-42bc-9de5-e2e64893c3f2" absoluteBounds="6.265, 5.21, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4e2f97f4-5ec3-4aa4-a64f-eea53f50fa9e" absoluteBounds="0.75, 6.125, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/DataClasses1DataContext/NhaCungCap" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fccb39e3-94a0-48bb-89fb-77bec14aabc3" absoluteBounds="0.765, 6.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="20e5b2c5-cc35-4e50-a43e-9f9c316831cc" absoluteBounds="9, 6.375, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/DataClasses1DataContext/LichSuXemSP" />
+      <nestedChildShapes>
+        <elementListCompartment Id="038f636f-91d2-48ba-975d-64b077968053" absoluteBounds="9.015, 6.835, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1bc6e1ff-c6c3-477a-8b84-876dcf4ea2eb" absoluteBounds="3.5, 6, 2, 2.3478011067708344">
+      <DataClassMoniker Name="/DataClasses1DataContext/KhuyenMai" />
+      <nestedChildShapes>
+        <elementListCompartment Id="39cf894a-d1f5-4ddc-93f8-e21d8fbf1ebe" absoluteBounds="3.515, 6.46, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="db3c4500-cdff-4555-b5cf-4ada445ec2fe" absoluteBounds="9, 3.25, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/DataClasses1DataContext/GioHang" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2b8479e7-f37c-4cfd-804f-ffb1c6ad370a" absoluteBounds="9.015, 3.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c98dbc81-eaa6-4248-b046-7cf9c203b8f3" absoluteBounds="9, 11.375, 2, 2.5401025390624987">
+      <DataClassMoniker Name="/DataClasses1DataContext/DonHang" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8644a8a5-efd1-4d72-9fe1-9e8aff1673df" absoluteBounds="9.015, 11.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.75 : 8.0881982421875); (1.75 : 9.00401041666667); (6.07291666666667 : 9.00401041666667 : JumpStart); (6.23958333333333 : 9.00401041666667 : JumpEnd); (6.25 : 9.00401041666667)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/NhaCungCap/NhaCungCap_SanPham" />
+      <nodes>
+        <classShapeMoniker Id="4e2f97f4-5ec3-4aa4-a64f-eea53f50fa9e" />
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 7.16429768880208); (8.41666666666667 : 7.16429768880208 : JumpStart); (8.58333333333333 : 7.16429768880208 : JumpEnd); (9 : 7.16429768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_LichSuXemSP" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="20e5b2c5-cc35-4e50-a43e-9f9c316831cc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 7.17390055338542); (6.25 : 7.17390055338542)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/KhuyenMai/KhuyenMai_SanPham" />
+      <nodes>
+        <classShapeMoniker Id="1bc6e1ff-c6c3-477a-8b84-876dcf4ea2eb" />
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 7.10659912109375); (3.5 : 7.10659912109375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/NhaCungCap/NhaCungCap_KhuyenMai" />
+      <nodes>
+        <classShapeMoniker Id="4e2f97f4-5ec3-4aa4-a64f-eea53f50fa9e" />
+        <classShapeMoniker Id="1bc6e1ff-c6c3-477a-8b84-876dcf4ea2eb" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 7.02529431705729); (8.41666666666667 : 7.02529431705729 : JumpStart); (8.58333333333333 : 7.02529431705729 : JumpEnd); (8.75 : 7.02529431705729); (8.75 : 6.125); (10.1562495 : 6.125); (10.1562495 : 5.02089680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_GioHang" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="db3c4500-cdff-4555-b5cf-4ada445ec2fe" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 12.7027498372396); (11.75 : 12.7027498372396)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/DonHang/DonHang_ThanhToan" />
+      <nodes>
+        <classShapeMoniker Id="c98dbc81-eaa6-4248-b046-7cf9c203b8f3" />
+        <classShapeMoniker Id="a12c994f-6a3d-4362-a1b6-47f1e741fafa" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="95037e1e-b944-4fd8-b92b-3ece8afa4a21" absoluteBounds="12.25, 5.5, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/DataClasses1DataContext/DanhGia" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a534c8a5-aa0d-4a10-b7e8-1786474cb712" absoluteBounds="12.265, 5.96, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.25 : 5.75); (10.0729161666667 : 5.75 : JumpStart); (10.2395828333333 : 5.75 : JumpEnd); (11.1666666666667 : 5.75 : JumpStart); (11.3333333333333 : 5.75 : JumpEnd); (11.5416666666667 : 5.75 : JumpStart); (11.7083333333333 : 5.75 : JumpEnd); (11.9166666666667 : 5.75 : JumpStart); (12.0833333333333 : 5.75 : JumpEnd); (12.25 : 5.75)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_DanhGia" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="95037e1e-b944-4fd8-b92b-3ece8afa4a21" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="95a83851-d1ea-48b0-b93b-2e214aaacbc4" absoluteBounds="14.875, 2.75, 2, 1.9631982421875">
+      <DataClassMoniker Name="/DataClasses1DataContext/ChiTietDonHang" />
+      <nestedChildShapes>
+        <elementListCompartment Id="419a22d1-1247-421d-954c-c650bea171c8" absoluteBounds="14.89, 3.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(11 : 11.46875); (16.14062625 : 11.46875); (16.14062625 : 4.7131982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/DonHang/DonHang_ChiTietDonHang" />
+      <nodes>
+        <classShapeMoniker Id="c98dbc81-eaa6-4248-b046-7cf9c203b8f3" />
+        <classShapeMoniker Id="95a83851-d1ea-48b0-b93b-2e214aaacbc4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 8.27769403320313); (8.41666666666667 : 8.27769403320313 : JumpStart); (8.58333333333333 : 8.27769403320313 : JumpEnd); (11.9166666666667 : 8.27769403320313 : JumpStart); (12.0833333333333 : 8.27769403320313 : JumpEnd); (14.4479166666667 : 8.27769403320313 : JumpStart); (14.6145833333333 : 8.27769403320313 : JumpEnd); (15.476560625 : 8.27769403320313); (15.476560625 : 4.7131982421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_ChiTietDonHang" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="95a83851-d1ea-48b0-b93b-2e214aaacbc4" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="69552679-7f92-460e-baf9-b8877a8e9982" absoluteBounds="9.125, 0.75, 2, 1.9631982421875">
+      <DataClassMoniker Name="/DataClasses1DataContext/BaoHanh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="72b906f1-37cb-4bdf-9cf7-fe468fffbef5" absoluteBounds="9.14, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(10 : 11.375); (10 : 11.0785953776042); (12 : 11.0785953776042); (12 : 1.73159912109375); (11.125 : 1.73159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/DonHang/DonHang_BaoHanh" />
+      <nodes>
+        <classShapeMoniker Id="c98dbc81-eaa6-4248-b046-7cf9c203b8f3" />
+        <classShapeMoniker Id="69552679-7f92-460e-baf9-b8877a8e9982" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 8.96895887988281); (8.5 : 8.96895887988281); (8.5 : 6.25); (8.66666666666667 : 6.25 : JumpStart); (8.83333333333333 : 6.25 : JumpEnd); (11.25 : 6.25); (11.25 : 3.0881982421875); (10.125 : 3.0881982421875); (10.125 : 2.7131982421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_BaoHanh" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="69552679-7f92-460e-baf9-b8877a8e9982" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="c093653e-f96d-44a7-90be-d282ceb81a45" absoluteBounds="6.125, 1.375, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DataClasses1DataContext/KhachHang" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d237d6e0-c68b-462e-85f9-d5f69c42a0c9" absoluteBounds="6.14, 1.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.125 : 3.31132890429688); (8.875 : 3.31132890429688); (8.875 : 2.9631982421875); (10.0416666666667 : 2.9631982421875 : JumpStart); (10.2083333333333 : 2.9631982421875 : JumpEnd); (11.625 : 2.9631982421875); (11.625 : 7.16429768880208); (11 : 7.16429768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/KhachHang/KhachHang_LichSuXemSP" />
+      <nodes>
+        <classShapeMoniker Id="c093653e-f96d-44a7-90be-d282ceb81a45" />
+        <classShapeMoniker Id="20e5b2c5-cc35-4e50-a43e-9f9c316831cc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.125 : 3.67571572167969); (9 : 3.67571572167969)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/KhachHang/KhachHang_GioHang" />
+      <nodes>
+        <classShapeMoniker Id="c093653e-f96d-44a7-90be-d282ceb81a45" />
+        <classShapeMoniker Id="db3c4500-cdff-4555-b5cf-4ada445ec2fe" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.15625 : 3.9151025390625); (6.15625 : 12.6450512695312); (9 : 12.6450512695312)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/KhachHang/KhachHang_DonHang" />
+      <nodes>
+        <classShapeMoniker Id="c093653e-f96d-44a7-90be-d282ceb81a45" />
+        <classShapeMoniker Id="c98dbc81-eaa6-4248-b046-7cf9c203b8f3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.125 : 2.64505126953125); (8.625 : 2.64505126953125); (8.625 : 2.8381982421875); (10.0416666666667 : 2.8381982421875 : JumpStart); (10.2083333333333 : 2.8381982421875 : JumpEnd); (11.9166666666667 : 2.8381982421875 : JumpStart); (12.0833333333333 : 2.8381982421875 : JumpEnd); (12.5 : 2.8381982421875); (12.5 : 3.95359537760417); (13.25 : 3.95359537760417); (13.25 : 5.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/KhachHang/KhachHang_DanhGia" />
+      <nodes>
+        <classShapeMoniker Id="c093653e-f96d-44a7-90be-d282ceb81a45" />
+        <classShapeMoniker Id="95037e1e-b944-4fd8-b92b-3ece8afa4a21" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="eac75d5c-c661-4ee3-9b3e-1bfc3799c540" absoluteBounds="12.75, 2.125, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/DataClasses1DataContext/DanhMuc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7f4fe89e-7ec5-4147-aa67-d468fd75acfa" absoluteBounds="12.765, 2.585, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(14.53125 : 3.70359537760417); (14.53125 : 8.76384951660156); (12.0833333333333 : 8.76384951660156 : JumpStart); (11.9166666666667 : 8.76384951660156 : JumpEnd); (11.5052083333333 : 8.76384951660156 : JumpStart); (11.3385416666667 : 8.76384951660156 : JumpEnd); (8.58333333333333 : 8.76384951660156 : JumpStart); (8.41666666666667 : 8.76384951660156 : JumpEnd); (8.25 : 8.76384951660156)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/DanhMuc/DanhMuc_SanPham" />
+      <nodes>
+        <classShapeMoniker Id="eac75d5c-c661-4ee3-9b3e-1bfc3799c540" />
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.4524234637921 : 2.125); (13.4524234637921 : 1.875); (14.0617468474559 : 1.875); (14.0617468474559 : 2.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/DanhMuc/DanhMuc_DanhMuc" />
+      <nodes>
+        <classShapeMoniker Id="eac75d5c-c661-4ee3-9b3e-1bfc3799c540" />
+        <classShapeMoniker Id="eac75d5c-c661-4ee3-9b3e-1bfc3799c540" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="a6d0ddeb-21eb-42ad-84d3-9b70a7ed5480" absoluteBounds="9.75, 9.25, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/DataClasses1DataContext/HinhAnhSP" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1de6f387-c327-456f-ba2b-63618d21b832" absoluteBounds="9.765, 9.71, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.25 : 8.53242409104567); (8.41666666666667 : 8.53242409104567 : JumpStart); (8.58333333333333 : 8.53242409104567 : JumpEnd); (11.421875 : 8.53242409104567); (11.421875 : 9.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DataClasses1DataContext/SanPham/SanPham_HinhAnhSP" />
+      <nodes>
+        <classShapeMoniker Id="3f3cea86-85cc-4e3c-a698-7c64c3521fa8" />
+        <classShapeMoniker Id="a6d0ddeb-21eb-42ad-84d3-9b70a7ed5480" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="d0c4ba06-ba1c-401d-a118-cc0b1d025134" absoluteBounds="3, 3.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/DataClasses1DataContext/VaiTro" />
+      <nestedChildShapes>
+        <elementListCompartment Id="feeb5bbc-2681-4a6f-8cb5-eb42ceb1b163" absoluteBounds="3.0149999999999997, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5 : 4.33255376953125); (6.140625 : 4.33255376953125); (6.140625 : 3.9151025390625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/VaiTro/VaiTro_KhachHang" />
+      <nodes>
+        <classShapeMoniker Id="d0c4ba06-ba1c-401d-a118-cc0b1d025134" />
+        <classShapeMoniker Id="c093653e-f96d-44a7-90be-d282ceb81a45" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

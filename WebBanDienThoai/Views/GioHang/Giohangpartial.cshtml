@@ -1,0 +1,11 @@
+﻿@using WebBanDienThoai.Models
+@model List<WebBanDienThoai.Models.iGioHang>
+@{
+    ViewBag.Title = "Giohangpartial";
+    Layout = null;
+}
+<a href="@Url.Action("Giohang", "GioHang")" class="mini-cart-link">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Giỏ hàng</span>
+    <span class="mini-cart-count">@ViewBag.TongSoLuong</span>
+</a>

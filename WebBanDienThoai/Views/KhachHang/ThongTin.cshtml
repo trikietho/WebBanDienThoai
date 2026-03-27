@@ -1,0 +1,64 @@
+﻿@model WebBanDienThoai.Models.KhachHang
+@{
+    ViewBag.Title = "Thông tin tài khoản";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container py-4">
+    <div class="info-card">
+        <h2 class="page-title"><i class="fas fa-user-circle me-2"></i>Thông tin tài khoản</h2>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger" role="alert">@ViewBag.ErrorMessage</div>
+        }
+
+        @using (Html.BeginForm("ThongTin", "KhachHang", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input type="text" class="form-control" name="TenKH" value="@Model.TenKH" required />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                <input type="text" class="form-control" name="SDT" value="@Model.SDT" required />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                <input type="email" class="form-control" name="Email" value="@Model.Email" required />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-map-marker"></i></span>
+                <input type="text" class="form-control" name="DiaChi" value="@Model.DiaChi" required />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                <input type="password" class="form-control" name="MatKhauMoi" placeholder="Mật khẩu mới (không bắt buộc)" />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                <input type="password" class="form-control" name="XacNhanMatKhau" placeholder="Xác nhận mật khẩu mới" />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                <p class="form-control mb-0">@Model.NgayTao</p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Home")">Trở lại trang chủ</a>
+            </div>
+        }
+    </div>
+</div>
+
+
+

@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "Admin Dashboard") - BluePhone Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="@Url.Content("~/Assmito/admin.css?v=admin-v4")" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</head>
+<body>
+    @{
+        var currentController = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+        var currentAction = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+        Func<string, string, string> navClass = (controller, action) =>
+            string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase)
+                ? "nav-link active"
+                : "nav-link";
+    }
+    <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop"></div>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="adminSidebar">
+            <div class="logo">
+                <h2><i class="fas fa-mobile-alt"></i> BluePhone</h2>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="sidebar-section-title">Quản trị hệ thống</li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Index", "ThongKe")" class="@navClass("ThongKe", "Index")">
+                        <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                        Thống kê
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Sanpham", "Admin")" class="@navClass("Admin", "Sanpham")">
+                        <span class="nav-icon"><i class="fas fa-box-open"></i></span>
+                        Sản phẩm
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="@Url.Action("QuanLyKhachHang", "Admin")" class="@navClass("Admin", "QuanLyKhachHang")">
+                        <span class="nav-icon"><i class="fas fa-users"></i></span>
+                        Khách hàng
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Danhmuc", "Admin")" class="@navClass("Admin", "Danhmuc")">
+                        <span class="nav-icon"><i class="fas fa-layer-group"></i></span>
+                        Danh mục
+                    </a>
+                </li>
+          
+                <li class="nav-item">
+                    <a href="@Url.Action("NhaCungcap","Admin")" class="@navClass("Admin", "NhaCungcap")">
+                        <span class="nav-icon"><i class="fas fa-truck-loading"></i></span>
+                        Nhà cung cấp
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Khuyenmai", "Admin")" class="@navClass("Admin", "Khuyenmai")">
+                        <span class="nav-icon"><i class="fas fa-tags"></i></span>
+                        Khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-section-title">Phiên đăng nhập</li>
+                <li class="nav-item">
+                    <a href="@Url.Action("DangXuat","DangNhap")" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+                        Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header admin-topbar">
+                <div>
+                    <h1>Chào mừng trở lại, Admin!</h1>
+                    <p>Tổng quan hoạt động kinh doanh hôm nay</p>
+                </div>
+                <div class="admin-topbar-right">
+                    <button type="button" id="adminSidebarToggle" class="admin-chip admin-chip-link admin-menu-toggle" aria-label="Thu gọn menu">
+                        <i class="fas fa-bars"></i> Menu
+                    </button>
+                    <span class="admin-chip"><i class="fas fa-shield-alt"></i> Quyền quản trị</span>
+                    <a href="@Url.Action("Index", "Home")" class="admin-chip admin-chip-link"><i class="fas fa-store"></i> Về trang bán hàng</a>
+                </div>
+            </div>
+            <div class="content-grid content-grid-full">
+                @RenderBody()
+            </div>
+            <!-- Stats Cards -->
+            <!--   <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">Tổng sản phẩm</div>
+                <span class="stat-change">+12% so với tháng trước</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">89</div>
+                <div class="stat-label">Đơn hàng hôm nay</div>
+                <span class="stat-change">+8% so với hôm qua</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₫45,678,900</div>
+                <div class="stat-label">Doanh thu tháng này</div>
+                <span class="stat-change">+15% so với tháng trước</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2,567</div>
+                <div class="stat-label">Khách hàng</div>
+                <span class="stat-change">+23% so với tháng trước</span>
+            </div>
+        </div>
+        -->
+            <!-- Content Grid -->
+            <!-- Quick Actions -->
+            <!--
+    <div class="section">
+        <h3 class="section-title">Thao tác nhanh</h3>
+        <div class="quick-actions">
+            <a href="#" class="quick-action">
+                <h4>➕ Thêm sản phẩm mới</h4>
+                <p>Thêm điện thoại mới vào kho</p>
+            </a>
+            <a href="#" class="quick-action">
+                <h4>📊 Xem báo cáo</h4>
+                <p>Báo cáo doanh thu và lợi nhuận</p>
+            </a>
+            <a href="#" class="quick-action">
+                <h4>👥 Quản lý khách hàng</h4>
+                <p>Xem danh sách khách hàng</p>
+            </a>
+            <a href="#" class="quick-action">
+                <h4>🔔 Thông báo</h4>
+                <p>Gửi thông báo khuyến mãi</p>
+            </a>
+            <a href="#" class="quick-action">
+                <h4>📦 Kiểm kê kho</h4>
+                <p>Kiểm tra tồn kho sản phẩm</p>
+            </a>
+            <a href="#" class="quick-action">
+                <h4>⚙️ Cấu hình hệ thống</h4>
+                <p>Cài đặt và cấu hình</p>
+            </a>
+        </div>
+
+    </div>
+        -->
+            <!-- Action Buttons -->
+            <div class="admin-quick-buttons admin-bottom-actions">
+                <a class="btn btn-primary" href="@Url.Action("ThemSanpham", "Admin")">📱 Thêm sản phẩm mới</a>
+                <a class="btn btn-success" href="@Url.Action("Index", "ThongKe")">📊 Xem báo cáo chi tiết</a>
+                <a class="btn btn-secondary" href="@Url.Action("Sanpham", "Admin")">⚙️ Quản lý hệ thống</a>
+            </div>
+    </div>
+  </div>
+    <script src="@Url.Content("~/Assmito/scriptadmin.js?v=admin-v4")"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

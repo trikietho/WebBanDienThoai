@@ -1,0 +1,39 @@
+﻿
+@model WebBanDienThoai.Models.SanPham
+
+@{
+    ViewBag.Title = "Xóa Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Xóa Sản Phẩm</h2>
+    <p class="text-muted mb-0">Xác nhận xóa sản phẩm khỏi hệ thống.</p>
+</div>
+
+<div class="card border-0 shadow-sm p-3 admin-confirm-card">
+    <h3>Bạn có chắc chắn muốn xóa sản phẩm này?</h3>
+    <dl class="dl-horizontal admin-detail-list">
+        <dt>Mã SP:</dt>
+        <dd>@Model.MaSP</dd>
+
+        <dt>Tên SP:</dt>
+        <dd>@Model.TenSP</dd>
+
+        <dt>Giá bán:</dt>
+        <dd>@Model.GiaBan <span>VND</span></dd>
+
+        <dt>Số lượng tồn:</dt>
+        <dd>@Model.SoLuongTon</dd>
+    </dl>
+
+    @using (Html.BeginForm("XoaSanpham", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+    {
+        <input type="hidden" name="id" value="@Model.MaSP" />
+        <div class="admin-form-actions">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("Sanpham")" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+</div>
+

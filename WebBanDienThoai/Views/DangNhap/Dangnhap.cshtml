@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="page-shell auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2><i class="fas fa-mobile-alt me-2"></i> Đăng nhập</h2>
+            <p>Vui lòng nhập thông tin đăng nhập của bạn</p>
+        </div>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @ViewBag.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @using (Html.BeginForm())
+        {
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input type="text" class="form-control" name="tendn" placeholder="Tên đăng nhập" required />
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                <input type="password" class="form-control" name="matkhau" placeholder="Mật khẩu" required />
+            </div>
+
+            <button type="submit" class="btn btn-login w-100">Đăng nhập</button>
+        }
+
+        <div class="auth-switch text-center mt-3">
+            Chưa có tài khoản? <a href="@Url.Action("Dangky", "DangNhap")">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>

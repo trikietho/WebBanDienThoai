@@ -1,0 +1,114 @@
+﻿@model IEnumerable<WebBanDienThoai.Models.DanhMuc>
+
+@{
+    ViewBag.Title = "Quản Lý Danh Mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h2 class="h4 mb-1">Quản Lý Danh Mục</h2>
+        <p class="text-muted mb-0">Quản lý cấu trúc danh mục sản phẩm và danh mục cha.</p>
+    </div>
+</div>
+
+@{
+    var tongDanhMuc = Model.Count();
+    var soDanhMucCha = Model.Count(x => x.DanhMucCha == null);
+    var danhMucCon = tongDanhMuc - soDanhMucCha;
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Tổng danh mục</div><div class="fs-4 fw-bold">@tongDanhMuc</div></div></div></div>
+    <div class="col-12 col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Danh mục cha</div><div class="fs-4 fw-bold text-primary">@soDanhMucCha</div></div></div></div>
+    <div class="col-12 col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="text-muted small">Danh mục con</div><div class="fs-4 fw-bold text-success">@danhMucCon</div></div></div></div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+    <a href="@Url.Action("ThemDanhmuc")" class="btn btn-primary">
+        <i class="fa fa-plus"></i> Thêm mới
+    </a>
+
+    <div class="admin-filter-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="adminSearchDanhMuc" class="form-control" placeholder="Tìm theo mã, tên, mô tả..." />
+    </div>
+
+    <select id="adminSortDanhMuc" class="form-control admin-filter-select">
+        <option value="">Sắp xếp mặc định</option>
+        <option value="id-asc">Mã DM tăng dần</option>
+        <option value="id-desc">Mã DM giảm dần</option>
+        <option value="name-asc">Tên A-Z</option>
+        <option value="name-desc">Tên Z-A</option>
+    </select>
+
+    <button type="button" id="adminResetDanhMuc" class="btn btn-outline-secondary">Xóa bộ lọc</button>
+    </div>
+</div>
+
+<div class="table-responsive admin-table-wrap">
+    <table class="table table-bordered table-striped table-hover align-middle admin-table">
+        <thead>
+            <tr>
+                <th>Mã DM</th>
+                <th>Tên DM</th>
+                <th>Mô tả</th>
+                <th>Danh mục cha</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var danhMucCha = Model.FirstOrDefault(d => d.MaDM == item.DanhMucCha);
+                <tr class="admin-filter-row-dm" data-id="@item.MaDM" data-name="@item.TenDM">
+                    <td>@item.MaDM</td>
+                    <td>@item.TenDM</td>
+                    <td>@item.MoTa</td>
+                    <td>@(danhMucCha != null ? danhMucCha.TenDM : "Không có")</td>
+                    <td>
+                        <div class="admin-table-actions">
+                            <a href="@Url.Action("SuaDanhmuc", new { id = item.MaDM })" class="btn btn-warning btn-sm">
+                                <i class="fa fa-edit"></i> Sửa
+                            </a>
+                            <a href="@Url.Action("XoaDanhmuc", new { id = item.MaDM })" class="btn btn-danger btn-sm">
+                                <i class="fa fa-trash"></i> Xóa
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="admin-empty-message" id="adminEmptyDanhMuc" style="display:none;">Không có dữ liệu phù hợp.</div>
+
+<div class="admin-pagination" id="adminPaginationDanhMuc"></div>
+
+<script>
+    window.addEventListener('load', function () {
+        window.setupAdminList({
+            tableSelector: '.admin-table',
+            rowSelector: '.admin-filter-row-dm',
+            searchInputSelector: '#adminSearchDanhMuc',
+            sortSelector: '#adminSortDanhMuc',
+            pageSizeSelector: '#adminPageSizeDanhMuc',
+            resetButtonSelector: '#adminResetDanhMuc',
+            paginationSelector: '#adminPaginationDanhMuc',
+            emptyMessageSelector: '#adminEmptyDanhMuc'
+        });
+    });
+</script>
+

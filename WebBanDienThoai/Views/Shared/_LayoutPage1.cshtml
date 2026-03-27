@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="vn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewBag.Title ?? "BluePhone Store")</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="@Url.Content("~/Assmito/styleWebBanDienThoai.css?v=blue-v3")" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Mở menu">
+                <i class="fa fa-bars"></i>
+            </button>
+            <ul class="customer-nav-menu" id="customerNavMenu">
+                <li id="TenWebsite" class="nothover">
+                    <a href="@Url.Content("~/Home/Index")"><i class="fas fa-mobile-alt"></i> BluePhone Store</a>
+                </li>
+
+                <li class="dropdown-container top-pill category-pill">
+                    <a href="#">Danh Mục <i class="fa fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Apple" })">Apple</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Samsung" })">Samsung</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Xiaomi" })">Xiaomi</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Oppo" })">Oppo</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Vivo" })">Vivo</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Realme" })">Realme</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Nokia" })">Nokia</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Asus" })">Asus</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "OnePlus" })">OnePlus</a>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Huawei" })">Huawei</a>
+                    </div>
+                </li>
+
+                <li class="nothover nav-search-item">
+                    <form action="@Url.Action("TimKiemSanPham", "TimKiem")" method="get" class="search-box">
+                        <div class="input-group">
+                            <input type="text"
+                                   placeholder="Bạn muốn mua gì hôm nay?"
+                                   class="form-control search-input timkiem"
+                                   name="keyword"
+                                   required />
+                            <button type="submit" class="btn btn-light search-button tim">
+                                <i class="fas fa-search"></i> Tìm kiếm
+                            </button>
+                        </div>
+                    </form>
+                </li>
+                <!--
+    <li class="nothover">
+        <div class="search-box">
+            <input type="text"
+                   placeholder="Nhập từ khóa..."
+                   class="search-input timkiem" />
+            <button class="search-button tim">Tìm</button>
+        </div>
+    </li>
+    -->
+                <li class="top-link"><a href="@Url.Action("Index", "DonHang")"><i class="fas fa-clipboard-list"></i> Đơn hàng</a></li>
+                <li class="top-link cart-link-item">
+                    <a href="@Url.Action("Giohang", "GioHang")">
+                        <i class="fas fa-shopping-cart"></i> Giỏ hàng
+                        <span id="cart-count" class="badge bg-danger">@ViewBag.TongSoLuong</span>
+                    </a>
+                </li>
+                @if (Session["MaNguoiDung"] == null)
+                {
+                    <li class="nothover top-pill auth-pill"><a href="@Url.Action("Dangnhap", "DangNhap")"><i class="far fa-user"></i> Đăng nhập</a></li>
+                }
+                else
+                {
+                    <li class="dropdown-container top-pill auth-pill">
+                        <a href="#">Xin chào, @Session["TenDangNhap"] <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="@Url.Action("ThongTin", "KhachHang")">Tài khoản</a>
+                            <a href="@Url.Action("SanPhamDaDanhGia", "KhachHang", new { cuaToi = true })">Sản phẩm đã đánh giá</a>
+                       
+                            <a href="@Url.Action("DangXuat", "DangNhap")">Đăng xuất</a>
+                        </div>
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    </header>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="notification success" id="successNotification">
+            <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button class="close-btn" onclick="closeNotification('successNotification')">&times;</button>
+        </div>
+    }
+    <main>
+        <div class="main1">
+            @RenderBody()
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="row justify-content-center py-3">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Apple" })" class="text-decoration-none text-light">Apple</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Samsung"})" class="text-decoration-none text-light">Samsung</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Xiaomi" })" class="text-decoration-none text-light">Xiaomi</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "OPPO" })" class="text-decoration-none text-light">OPPO</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Vivo" })" class="text-decoration-none text-light">Vivo</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Realme" })" class="text-decoration-none text-light">Realme</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Nokia" })" class="text-decoration-none text-light">Nokia</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Asus" })" class="text-decoration-none text-light">Asus</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "OnePlus" })" class="text-decoration-none text-light">OnePlus</a>
+                        <span class="text-light">|</span>
+                        <a href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Huawei" })" class="text-decoration-none text-light">Huawei</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center text-light py-2">
+                <div class="col-12 col-md-4 text-center mb-2">
+                    <p><i class="fa fa-map-marker"></i> Địa chỉ: Cần Thơ</p>
+                </div>
+                <div class="col-12 col-md-4 text-center mb-2">
+                    <p><i class="fa fa-envelope"></i> Email: nguyentienduy2005tl@gmail.com</p>
+                </div>
+                <div class="col-12 col-md-4 text-center mb-2">
+                    <p><i class="fa fa-phone"></i> Điện thoại: +84 349254964</p>
+                </div>
+            </div>
+            <div class="row justify-content-center py-2">
+                <div class="col-12 text-center">
+                    <p class="text-light">&copy; Bản quyền : 2025 Nguyen Tien Duy</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="@Url.Content("~/Assmito/script.js?v=blue-v3")"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+    <script>
+        // Hàm cập nhật số lượng giỏ hàng
+        function updateCartCount(newCount) {
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = newCount;
+            }
+        }
+
+        // Hàm thêm vào giỏ hàng bằng Ajax
+        function addToCart(productId, quantity = 1) {
+            $.ajax({
+                url: '@Url.Action("ThemGioHang", "GioHang")',
+                type: 'POST',
+                data: { maSanPham: productId, soLuong: quantity },
+                success: function (response) {
+                    if (response.success) {
+                        // Cập nhật số lượng giỏ hàng
+                        updateCartCount(response.cartCount);
+                        // Hiển thị thông báo thành công
+                        alert('Thêm vào giỏ hàng thành công!');
+                    } else {
+                        // Hiển thị thông báo lỗi
+                        alert(response.message || 'Có lỗi xảy ra khi thêm vào giỏ hàng!');
+                    }
+                },
+                error: function () {
+                    alert('Có lỗi xảy ra khi thêm vào giỏ hàng!');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

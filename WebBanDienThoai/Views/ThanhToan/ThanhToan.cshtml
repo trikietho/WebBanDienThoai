@@ -1,0 +1,24 @@
+﻿
+
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="h4 fw-bold mb-2">Thanh toán đơn hàng #@ViewBag.MaDH</h2>
+    <p class="text-muted mb-3">Tổng tiền: <strong>@ViewBag.TongTien.ToString("N0") VND</strong></p>
+
+@using (Html.BeginForm("XuLyThanhToan", "ThanhToan", FormMethod.Post))
+{
+    <input type="hidden" name="maDH" value="@ViewBag.MaDH" />
+
+    <div class="card border-0 shadow-sm p-3 mb-3">
+        <label>Phương thức thanh toán:</label>
+        <select name="phuongThuc" class="form-control">
+            <option value="COD">Thanh toán khi nhận hàng</option>    
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Xác nhận thanh toán</button>
+}

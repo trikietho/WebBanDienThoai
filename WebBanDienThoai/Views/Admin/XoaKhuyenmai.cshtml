@@ -1,0 +1,50 @@
+﻿@model WebBanDienThoai.Models.KhuyenMai
+
+@{
+    ViewBag.Title = "Xóa Khuyến Mãi";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Xóa Khuyến Mãi</h2>
+    <p class="text-muted mb-0">Xác nhận xóa chương trình khuyến mãi.</p>
+</div>
+
+<div class="card border-0 shadow-sm p-3 admin-confirm-card">
+    <h3>Bạn có chắc chắn muốn xóa khuyến mãi này?</h3>
+    <dl class="dl-horizontal admin-detail-list">
+        <dt>Mã KM:</dt>
+        <dd>@Model.MaKM</dd>
+
+        <dt>Tên KM:</dt>
+        <dd>@Model.TenKM</dd>
+
+        <dt>Thời gian:</dt>
+        <dd>@Model.NgayBatDau.ToString("dd/MM/yyyy") - @Model.NgayKetThuc.ToString("dd/MM/yyyy")</dd>
+
+        <dt>Giảm giá:</dt>
+        <dd>
+            @if (Model.PhanTramGiam.HasValue)
+            {
+                @($"{Model.PhanTramGiam}%")
+            }
+            else if (Model.GiamTrucTiep.HasValue)
+            {
+                @($"{Model.GiamTrucTiep.Value.ToString("N0")} đ")
+            }
+        </dd>
+
+        <dt>Nhà cung cấp:</dt>
+        <dd>@(Model.NhaCungCap?.TenNCC ?? "Tất cả")</dd>
+    </dl>
+
+    @using (Html.BeginForm("XoaKhuyenmai", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+    {
+        <input type="hidden" name="id" value="@Model.MaKM" />
+        <div class="admin-form-actions">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("Khuyenmai")" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+</div>
+

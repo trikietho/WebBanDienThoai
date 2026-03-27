@@ -1,0 +1,71 @@
+﻿@model WebBanDienThoai.Models.KhachHang
+
+@{
+    ViewBag.Title = "Sửa Thông Tin Khách Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Sửa Thông Tin Khách Hàng</h2>
+    <p class="text-muted mb-0">Cập nhật thông tin liên hệ, vai trò và trạng thái tài khoản.</p>
+</div>
+
+@using (Html.BeginForm("SuaKhachHang", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="MaKH" value="@Model.MaKH" />
+
+    <div class="admin-form-card form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-md-2">Tên khách hàng:</label>
+            <div class="col-md-10">
+                <input type="text" name="TenKH" class="form-control" value="@Model.TenKH" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Email:</label>
+            <div class="col-md-10">
+                <input type="email" name="Email" class="form-control" value="@Model.Email" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Số điện thoại:</label>
+            <div class="col-md-10">
+                <input type="text" name="SDT" class="form-control" value="@Model.SDT" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Địa chỉ:</label>
+            <div class="col-md-10">
+                <input type="text" name="DiaChi" class="form-control" value="@Model.DiaChi" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Vai trò:</label>
+            <div class="col-md-10">
+                @Html.DropDownList("MaVT", (SelectList)ViewBag.MaVT, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Trạng thái:</label>
+            <div class="col-md-10">
+                <select name="TrangThai" class="form-control">
+                    <option value="true" @(Model.TrangThai == true ? "selected" : "")>Hoạt động</option>
+                    <option value="false" @(Model.TrangThai == false ? "selected" : "")>Vô hiệu hóa</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group admin-form-actions">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                <a href="@Url.Action("QuanLyKhachHang")" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+}

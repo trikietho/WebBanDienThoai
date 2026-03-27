@@ -1,0 +1,38 @@
+﻿@model List<WebBanDienThoai.Models.DataSanPham>
+
+@{
+    ViewBag.Title = "TimKiemSanPham";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<section class="container py-4">
+    <h2 class="h4 fw-bold mb-3">Kết quả tìm kiếm cho "@ViewBag.Keyword"</h2>
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })" class="text-center pt-3">
+                        @{
+                            var imagePath = !string.IsNullOrEmpty(item.AnhChinh) ?
+                                          $"~/Assmito/img/{item.AnhChinh}" :
+                                          "~/Assmito/img/no-image.jpg";
+                        }
+                        <img src="@Url.Content(imagePath)" alt="@item.TenSP" class="img-fluid" style="height:200px;object-fit:contain;">
+                    </a>
+                    <div class="card-body">
+                        <h3 class="h6 fw-bold">@item.TenSP</h3>
+                        <div class="text-danger fw-bold">@item.GiaBan.ToString("N0")đ</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Không tìm thấy sản phẩm phù hợp.</div>
+}

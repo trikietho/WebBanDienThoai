@@ -1,0 +1,101 @@
+﻿@model IEnumerable<WebBanDienThoai.Models.HinhAnhSP>
+
+@{
+    ViewBag.Title = "Quản Lý Hình Ảnh Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Quản Lý Hình Ảnh - @ViewBag.TenSP</h2>
+    <p class="text-muted mb-0">Thêm, xem và xóa hình ảnh sản phẩm.</p>
+</div>
+
+@{
+    var tongHinh = Model.Count();
+    var soAnhChinh = Model.Count(x => x.LaAnhChinh == true);
+}
+
+<div class="admin-stat-grid compact">
+    <div class="admin-stat-card">
+        <div class="admin-stat-title">Tổng hình ảnh</div>
+        <div class="admin-stat-value">@tongHinh</div>
+    </div>
+    <div class="admin-stat-card">
+        <div class="admin-stat-title">Ảnh chính</div>
+        <div class="admin-stat-value">@soAnhChinh</div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="admin-toolbar">
+    <a href="@Url.Action("ThemHinhanhsp", new { maSP = ViewBag.MaSP })" class="btn btn-primary">
+        <i class="fa fa-plus"></i> Thêm hình ảnh
+    </a>
+
+    <div class="admin-filter-box admin-image-search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="adminSearchHinhAnh" class="form-control" placeholder="Tìm theo tên file ảnh..." />
+    </div>
+
+    <a href="@Url.Action("Sanpham", "Admin")" class="btn btn-outline-secondary">
+        <i class="fa fa-arrow-left"></i> Quay lại
+    </a>
+</div>
+
+<div class="admin-image-grid" id="adminImageGrid">
+    @foreach (var item in Model)
+    {
+        <div class="admin-image-item" data-name="@(item.URLHinh ?? string.Empty)">
+            <div class="admin-image-card">
+                <img src="@Url.Content($"~/Assmito/img/{item.URLHinh}")" class="admin-image-preview" />
+                <div class="caption text-center admin-image-caption">
+                    <div class="admin-image-file">@item.URLHinh</div>
+                    @if (item.LaAnhChinh == true)
+                    {
+                        <span class="badge bg-success">Ảnh chính</span>
+                    }
+
+                    @using (Html.BeginForm("XoaHinhanhsp", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Bạn có chắc chắn muốn xóa hình ảnh này?');" }))
+                    {
+                        <input type="hidden" name="maHinh" value="@item.MaHinh" />
+                        <input type="hidden" name="maSP" value="@ViewBag.MaSP" />
+                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="admin-empty-message" id="adminEmptyHinhAnh" style="display:none;">Không có hình ảnh phù hợp.</div>
+
+<script>
+    window.addEventListener('load', function () {
+        var searchInput = document.getElementById('adminSearchHinhAnh');
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#adminImageGrid .admin-image-item'));
+        var empty = document.getElementById('adminEmptyHinhAnh');
+        if (!searchInput || cards.length === 0) return;
+
+        searchInput.addEventListener('input', function () {
+            var keyword = (searchInput.value || '').toLowerCase();
+            var visibleCount = 0;
+            cards.forEach(function (card) {
+                var name = (card.getAttribute('data-name') || '').toLowerCase();
+                var isMatch = name.indexOf(keyword) > -1;
+                card.style.display = isMatch ? '' : 'none';
+                if (isMatch) visibleCount++;
+            });
+            if (empty) empty.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+    });
+</script>
+

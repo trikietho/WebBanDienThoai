@@ -1,0 +1,59 @@
+﻿@model List<WebBanDienThoai.Models.DataSanPham>
+@{
+    ViewBag.Title = "ThuongHieu";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+<section class="container py-4">
+    <h2 class="h4 fw-bold mb-3">Điện thoại @ViewBag.TenHang</h2>
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                <div class="card h-100 border-0 shadow-sm position-relative">
+                    @if (item.PhanTramGiam.HasValue)
+                    {
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-2">-@item.PhanTramGiam.Value%</span>
+                    }
+                    @if (!string.IsNullOrEmpty(item.AnhChinh))
+                    {
+                        <a href="@Url.Action("ChiTiet", "SANPHAM", new { id = item.MaSP })"><img src="@Url.Content($"~/Assmito/img/{item.AnhChinh}")" class="card-img-top p-3" style="height:220px;object-fit:contain;" alt="@item.TenSP"></a>
+                    }
+                    else
+                    {
+                        <img src="@Url.Content("~/Assmito/no-image.jpg")" class="card-img-top p-3" style="height:220px;object-fit:contain;" alt="No image">
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h6 fw-bold mb-1">@item.TenSP</h3>
+                        <div class="small text-muted mb-2">@item.TenNCC</div>
+                        @{
+                            var giaSauGiam = item.GiaBan;
+                            if (item.PhanTramGiam.HasValue)
+                            {
+                                giaSauGiam = item.GiaBan * (100 - item.PhanTramGiam.Value) / 100;
+                            }
+                            else if (item.GiamTrucTiep.HasValue)
+                            {
+                                giaSauGiam = item.GiaBan - item.GiamTrucTiep.Value;
+                            }
+                        }
+                        @if (item.PhanTramGiam.HasValue || item.GiamTrucTiep.HasValue)
+                        {
+                            <div class="small text-decoration-line-through text-muted">@item.GiaBan.ToString("N0")đ</div>
+                            <div class="text-danger fw-bold">@giaSauGiam.ToString("N0")đ</div>
+                        }
+                        else
+                        {
+                            <div class="text-danger fw-bold">@item.GiaBan.ToString("N0")đ</div>
+                        }
+                        <ul class="list-unstyled small text-muted mt-2 mb-0">
+                            <li><strong>Màn hình:</strong> @item.ManHinh</li>
+                            <li><strong>HĐH:</strong> @item.HeDieuHanh</li>
+                            <li><strong>RAM/ROM:</strong> @item.RAM/@item.ROM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+

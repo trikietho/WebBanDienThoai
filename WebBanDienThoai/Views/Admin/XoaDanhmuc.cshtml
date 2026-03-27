@@ -1,0 +1,40 @@
+﻿@model WebBanDienThoai.Models.DanhMuc
+
+@{
+    ViewBag.Title = "Xóa Danh Mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Xóa Danh Mục</h2>
+    <p class="text-muted mb-0">Xác nhận xóa danh mục sản phẩm.</p>
+</div>
+
+<div class="card border-0 shadow-sm p-3 admin-confirm-card">
+    <h3>Bạn có chắc chắn muốn xóa danh mục này?</h3>
+    <dl class="dl-horizontal admin-detail-list">
+        <dt>Mã DM:</dt>
+        <dd>@Model.MaDM</dd>
+
+        <dt>Tên DM:</dt>
+        <dd>@Model.TenDM</dd>
+
+        <dt>Mô tả:</dt>
+        <dd>@Model.MoTa</dd>
+
+        <dt>Danh mục cha:</dt>
+        <dd>
+            @(Model.DanhMuc1 != null ? Model.DanhMuc1.TenDM : "Không có")
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm("XoaDanhmuc", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+    {
+        <input type="hidden" name="id" value="@Model.MaDM" />
+        <div class="admin-form-actions">
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="@Url.Action("Danhmuc")" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+</div>
+

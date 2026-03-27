@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Cửa Hàng Điện Thoại</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="scriptadmin.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="logo">
+          <h2>📱 PhoneStore</h2>
+          <p>Admin Dashboard</p>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#" class="nav-link active">
+              <span class="nav-icon">📊</span>
+              Tổng quan
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">📱</span>
+              Quản lý sản phẩm
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🛒</span>
+              Đơn hàng
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">👥</span>
+              Khách hàng
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">📦</span>
+              Kho hàng
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">💰</span>
+              Báo cáo tài chính
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🎯</span>
+              Marketing
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">⚙️</span>
+              Cài đặt
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <span class="nav-icon">🚪</span>
+              Đăng xuất
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="header">
+          <h1>Chào mừng trở lại, Admin!</h1>
+          <p>Tổng quan hoạt động kinh doanh hôm nay</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">1,234</div>
+            <div class="stat-label">Tổng sản phẩm</div>
+            <span class="stat-change">+12% so với tháng trước</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">89</div>
+            <div class="stat-label">Đơn hàng hôm nay</div>
+            <span class="stat-change">+8% so với hôm qua</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">₫45,678,900</div>
+            <div class="stat-label">Doanh thu tháng này</div>
+            <span class="stat-change">+15% so với tháng trước</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2,567</div>
+            <div class="stat-label">Khách hàng</div>
+            <span class="stat-change">+23% so với tháng trước</span>
+          </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+          <!-- Recent Orders -->
+          <div class="section">
+            <h3 class="section-title">Đơn hàng gần đây</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Sản phẩm</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD001</td>
+                  <td>Nguyễn Văn A</td>
+                  <td>iPhone 15 Pro</td>
+                  <td>₫29,990,000</td>
+                  <td><span class="status success">Hoàn thành</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="padding: 5px 10px; font-size: 12px"
+                    >
+                      Xem
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#ORD002</td>
+                  <td>Trần Thị B</td>
+                  <td>Samsung Galaxy S24</td>
+                  <td>₫24,990,000</td>
+                  <td><span class="status warning">Đang xử lý</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="padding: 5px 10px; font-size: 12px"
+                    >
+                      Xem
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#ORD003</td>
+                  <td>Lê Văn C</td>
+                  <td>Xiaomi 14 Ultra</td>
+                  <td>₫19,990,000</td>
+                  <td><span class="status danger">Đã hủy</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="padding: 5px 10px; font-size: 12px"
+                    >
+                      Xem
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#ORD004</td>
+                  <td>Phạm Thị D</td>
+                  <td>OPPO Find X7</td>
+                  <td>₫22,990,000</td>
+                  <td><span class="status success">Hoàn thành</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="padding: 5px 10px; font-size: 12px"
+                    >
+                      Xem
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#ORD005</td>
+                  <td>Hoàng Văn E</td>
+                  <td>Google Pixel 8 Pro</td>
+                  <td>�debt18,990,000</td>
+                  <td><span class="status warning">Đang giao</span></td>
+                  <td>
+                    <button
+                      class="btn btn-primary"
+                      style="padding: 5px 10px; font-size: 12px"
+                    >
+                      Xem
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="section">
+            <h3 class="section-title">Thao tác nhanh</h3>
+            <div class="quick-actions">
+              <a href="#" class="quick-action">
+                <h4>➕ Thêm sản phẩm mới</h4>
+                <p>Thêm điện thoại mới vào kho</p>
+              </a>
+              <a href="#" class="quick-action">
+                <h4>📊 Xem báo cáo</h4>
+                <p>Báo cáo doanh thu và lợi nhuận</p>
+              </a>
+              <a href="#" class="quick-action">
+                <h4>👥 Quản lý khách hàng</h4>
+                <p>Xem danh sách khách hàng</p>
+              </a>
+              <a href="#" class="quick-action">
+                <h4>🔔 Thông báo</h4>
+                <p>Gửi thông báo khuyến mãi</p>
+              </a>
+              <a href="#" class="quick-action">
+                <h4>📦 Kiểm kê kho</h4>
+                <p>Kiểm tra tồn kho sản phẩm</p>
+              </a>
+              <a href="#" class="quick-action">
+                <h4>⚙️ Cấu hình hệ thống</h4>
+                <p>Cài đặt và cấu hình</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="text-align: center; margin-top: 30px">
+          <button class="btn btn-primary">📱 Thêm sản phẩm mới</button>
+          <button class="btn btn-success">📊 Xem báo cáo chi tiết</button>
+          <button class="btn btn-secondary">⚙️ Cài đặt hệ thống</button>
+        </div>
+      </div>
+    </div>
+    <script src="scriptadmin.js"></script>
+  </body>
+</html>

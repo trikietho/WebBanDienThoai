@@ -1,0 +1,112 @@
+﻿
+@model List<WebBanDienThoai.Models.DataSanPham>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<section class="container py-4">
+    <div class="p-5 mb-4 bg-dark text-white rounded-4 shadow-sm">
+        <div class="container-fluid py-2">
+            <p class="text-uppercase small mb-2 opacity-75">Premium Smartphone Collection</p>
+            <h1 class="display-6 fw-bold">Thiết kế tinh gọn, trải nghiệm đẳng cấp</h1>
+            <p class="col-lg-8 mb-4">Khám phá các dòng điện thoại chính hãng với mức giá tốt và nhiều ưu đãi hấp dẫn mỗi ngày.</p>
+            <a class="btn btn-danger btn-lg" href="@Url.Action("ThuongHieu", "SanPham", new { tenHang = "Apple" })">Mua ngay</a>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h2 class="h4 mb-0 fw-bold">Điện thoại đề cử</h2>
+    </div>
+
+    <form method="get" action="@Url.Action("Index", "Home")" class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <select name="sapXep" class="form-select">
+                        <option value="">Mới nhất</option>
+                        <option value="gia-tang" @((string)ViewBag.SapXep == "gia-tang" ? "selected" : "")>Giá tăng dần</option>
+                        <option value="gia-giam" @((string)ViewBag.SapXep == "gia-giam" ? "selected" : "")>Giá giảm dần</option>
+                        <option value="ten-az" @((string)ViewBag.SapXep == "ten-az" ? "selected" : "")>Tên A-Z</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Lọc</button>
+                </div>
+                <div class="col-auto">
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">Xóa lọc</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">Không tìm thấy sản phẩm phù hợp với bộ lọc.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card h-100 border-0 shadow-sm position-relative">
+                        @if (item.PhanTramGiam.HasValue)
+                        {
+                            <span class="badge bg-danger position-absolute top-0 start-0 m-2">-@item.PhanTramGiam.Value%</span>
+                        }
+
+                        @if (!string.IsNullOrEmpty(item.AnhChinh))
+                        {
+                            <a href="@Url.Action("ChiTiet", "SANPHAM", new { id = item.MaSP })">
+                                <img src="@Url.Content($"~/Assmito/img/{item.AnhChinh}")" class="card-img-top p-3" style="height:220px;object-fit:contain;" alt="@item.TenSP">
+                            </a>
+                        }
+                        else
+                        {
+                            <img src="@Url.Content("~/Assmito/no-image.jpg")" class="card-img-top p-3" style="height:220px;object-fit:contain;" alt="No image">
+                        }
+
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="h6 fw-bold mb-1">@item.TenSP</h3>
+                            <div class="text-muted small mb-2">@item.TenNCC</div>
+
+                            <div class="mb-2">
+                                @if (item.PhanTramGiam.HasValue || item.GiamTrucTiep.HasValue)
+                                {
+                                    var giaSauGiam = item.GiaBan;
+                                    if (item.PhanTramGiam.HasValue)
+                                    {
+                                        giaSauGiam = item.GiaBan * (100 - item.PhanTramGiam.Value) / 100;
+                                    }
+                                    else if (item.GiamTrucTiep.HasValue)
+                                    {
+                                        giaSauGiam = item.GiaBan - item.GiamTrucTiep.Value;
+                                    }
+
+                                    <div class="text-decoration-line-through text-muted small">@item.GiaBan.ToString("N0")đ</div>
+                                    <div class="text-danger fw-bold fs-5">@giaSauGiam.ToString("N0")đ</div>
+                                }
+                                else
+                                {
+                                    <div class="text-danger fw-bold fs-5">@item.GiaBan.ToString("N0")đ</div>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(item.TenKM))
+                            {
+                                <div class="badge bg-warning text-dark align-self-start mb-2">@item.TenKM</div>
+                            }
+
+                            <ul class="list-unstyled small text-muted mb-0 mt-auto">
+                                <li><strong>Màn hình:</strong> @item.ManHinh</li>
+                                <li><strong>HĐH:</strong> @item.HeDieuHanh</li>
+                                <li><strong>RAM/ROM:</strong> @item.RAM/@item.ROM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>

@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewBag.Title = "Thêm Khách Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <h2 class="h4 mb-1">Thêm Khách Hàng Mới</h2>
+    <p class="text-muted mb-0">Nhập thông tin tài khoản và phân quyền sử dụng.</p>
+</div>
+
+@using (Html.BeginForm("ThemKhachHang", "Admin", FormMethod.Post, new { @class = "admin-form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="admin-form-card form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-md-2">Tên khách hàng:</label>
+            <div class="col-md-10">
+                <input type="text" name="TenKH" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Email:</label>
+            <div class="col-md-10">
+                <input type="email" name="Email" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Số điện thoại:</label>
+            <div class="col-md-10">
+                <input type="text" name="SDT" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Địa chỉ:</label>
+            <div class="col-md-10">
+                <input type="text" name="DiaChi" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Mật khẩu:</label>
+            <div class="col-md-10">
+                <input type="password" name="MatKhauHash" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Vai trò:</label>
+            <div class="col-md-10">
+                @Html.DropDownList("MaVT", (SelectList)ViewBag.MaVT, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group admin-form-actions">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary">Thêm mới</button>
+                <a href="@Url.Action("QuanLyKhachHang")" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+}
